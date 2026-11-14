@@ -1,0 +1,8 @@
+{
+  "name": "atlantic",
+  "version": "0.1.0",
+  "description": "Use Atlantic's customer product with secure OAuth and explicit sensitive approvals.",
+  "author": { "name": "Atlantic", "url": "https://getatlantic.ai" },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

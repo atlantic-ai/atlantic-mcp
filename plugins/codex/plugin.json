@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "atlantic",
+  "version": "0.1.0",
+  "description": "Use Atlantic's customer product from your agent with secure OAuth and explicit sensitive approvals.",
+  "author": { "name": "Atlantic", "url": "https://getatlantic.ai" },
+  "homepage": "https://app.getatlantic.ai/mcp",
+  "repository": "https://github.com/atlantic-ai/atlantic-mcp",
+  "keywords": ["atlantic", "software", "github", "mcp"]
+}

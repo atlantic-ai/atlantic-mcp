@@ -1,0 +1,17 @@
+{
+  "name": "@atlantic-ai/mcp",
+  "version": "0.1.0",
+  "description": "Configure Atlantic's authenticated remote MCP in Codex and Claude Code",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "bin": { "atlantic": "bin/atlantic.mjs" },
+  "scripts": {
+    "test": "node --test test/cli.test.mjs test/release.test.mjs test/package.test.mjs test/isolated-process.test.mjs test/wrapper.test.mjs",
+    "test:mcp:install": "npm test",
+    "test:native": "node scripts/test-native.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "license": "UNLICENSED",
+  "repository": "https://github.com/atlantic-ai/atlantic-mcp"
+}

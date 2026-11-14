@@ -1,0 +1,3 @@
+# Atlantic for Claude Code
+
+Use Atlantic's customer product through authenticated remote MCP tools. Start with `atlantic_get_context`, explicitly select your organization, and use the advertised tools to start and follow durable cloud work. Keep the exact job, preview, QA and ready pull request evidence. Sensitive actions require Atlantic's secure browser approval; never auto-merge. Sign in through native OAuth, preserve native host approvals, and use secure browser inputs for secrets, files and payment consent. This local package is not an accepted public directory listing. See the repository README and privacy document for setup and qualification boundaries.

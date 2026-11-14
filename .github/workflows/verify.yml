@@ -1,0 +1,35 @@
+name: Verify installers and packages
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  contract:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: npm run build
+      - run: node dist/atlantic.mjs --version
+      - name: Check Bash syntax
+        if: runner.os != 'Windows'
+        run: sh -n install.sh
+      - name: Check PowerShell syntax
+        shell: pwsh
+        run: |
+          $Errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD 'install.ps1'), [ref]$null, [ref]$Errors) | Out-Null
+          if ($Errors.Count -gt 0) { $Errors | Write-Error; exit 1 }
+      - name: PowerShell wrapper integrity contract
+        shell: pwsh
+        run: ./scripts/test-install.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlantic-${{ matrix.os }}
+          path: dist/

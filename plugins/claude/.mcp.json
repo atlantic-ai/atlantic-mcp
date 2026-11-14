@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "atlantic": { "type": "http", "url": "https://api.getatlantic.ai/mcp" }
+  }
+}

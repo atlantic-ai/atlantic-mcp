@@ -1,0 +1,5 @@
+{
+  "name": "atlantic",
+  "owner": { "name": "Atlantic", "url": "https://getatlantic.ai" },
+  "plugins": [{ "name": "atlantic", "source": "./plugins/claude", "description": "Use Atlantic from Claude Code with secure OAuth." }]
+}
