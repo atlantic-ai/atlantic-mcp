@@ -1,6 +1,6 @@
 {
   "name": "@atlantic-ai/mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Configure Atlantic's authenticated remote MCP in Codex and Claude Code",
   "type": "module",
   "private": true,
