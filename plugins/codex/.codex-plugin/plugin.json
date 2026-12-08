@@ -1,10 +1,23 @@
 {
   "name": "atlantic",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Use Atlantic Software Factory with secure OAuth, durable cloud runs, previews, QA, ready PRs, and explicit sensitive approvals.",
-  "author": { "name": "Atlantic", "url": "https://getatlantic.ai" },
+  "author": { "name": "Atlantic AI Inc.", "url": "https://getatlantic.ai" },
   "homepage": "https://getatlantic.ai",
   "license": "MIT",
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json"
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Atlantic Software Factory",
+    "shortDescription": "Cloud software factory",
+    "longDescription": "Connect Codex or ChatGPT to your Atlantic Software Factory workspace over authenticated remote MCP (OAuth 2.1 + PKCE). Inspect organizations and repositories, trigger durable cloud engineering jobs that continue after your local client closes, review live previews and QA evidence, and manage ready pull requests. Sensitive actions require explicit browser approval in Atlantic, and secrets or payment inputs use Atlantic's secure browser input flow.",
+    "developerName": "Atlantic AI Inc.",
+    "category": "Developer Tools",
+    "websiteURL": "https://getatlantic.ai",
+    "supportURL": "https://getatlantic.ai/security",
+    "privacyPolicyURL": "https://getatlantic.ai/privacy",
+    "termsOfServiceURL": "https://getatlantic.ai/terms",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
+  }
 }

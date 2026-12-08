@@ -8,7 +8,11 @@ test('native packages have matching identity, skill and supported remote transpo
   assert.equal(codex.name,claude.name);assert.equal(codex.version,claude.version);
   const mcp=await json('plugins/codex/mcp.json');
   assert.equal(mcp.mcpServers.atlantic.type,'streamable-http');
-  assert.equal(mcp.mcpServers.atlantic.extensions['com.openai'].auth.client.mode,'dcr');
+  const auth=mcp.mcpServers.atlantic.extensions['com.openai'].auth;
+  assert.equal(auth.client.mode,'dcr');
+  assert.equal(auth.authorizationUrl,'https://api.getatlantic.ai/mcp/oauth/auth');
+  assert.equal(auth.tokenUrl,'https://api.getatlantic.ai/mcp/oauth/token');
+  assert.equal(auth.registrationUrl,'https://api.getatlantic.ai/mcp/oauth/reg');
   assert.equal((await json('plugins/claude/.mcp.json')).mcpServers.atlantic.type,'http');
   assert.equal(await readFile(new URL('../plugins/codex/skills/atlantic/SKILL.md',import.meta.url),'utf8'),await readFile(new URL('../plugins/claude/skills/atlantic/SKILL.md',import.meta.url),'utf8'));
 });
