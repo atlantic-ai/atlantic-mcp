@@ -13,7 +13,7 @@ $Target = Join-Path $InstallDir 'atlantic.mjs'
 $TempFile = Join-Path $InstallDir ('.download-' + [Guid]::NewGuid().ToString('N'))
 try {
   Invoke-WebRequest -Uri "https://github.com/atlantic-ai/atlantic-mcp/releases/download/v$Version/atlantic.mjs" -OutFile $TempFile -MaximumRedirection 5 -TimeoutSec 30
-  if ((Get-Item -LiteralPath $TempFile).Length -gt 1048576) { throw 'Release exceeds 1 MiB limit' }
+  if ((Get-Item -Force -LiteralPath $TempFile).Length -gt 1048576) { throw 'Release exceeds 1 MiB limit' }
   $Actual = (Get-FileHash -LiteralPath $TempFile -Algorithm SHA256).Hash
   if ($Actual -ne $Sha256) { throw 'SHA256 mismatch; no code executed' }
   if ((Test-Path -LiteralPath $Target) -and ((Get-Item -LiteralPath $Target).Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'Refusing symlink destination' }
@@ -23,5 +23,5 @@ try {
   & node $Target setup @SetupArgs
   if ($LASTEXITCODE -ne 0) { throw 'Setup failed; the verified helper remains installed for retry' }
 } finally {
-  if (Test-Path -LiteralPath $TempFile) { Remove-Item -LiteralPath $TempFile }
+  if (Test-Path -LiteralPath $TempFile) { Remove-Item -Force -LiteralPath $TempFile }
 }

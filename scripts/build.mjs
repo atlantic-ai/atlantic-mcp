@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const pkg=JSON.parse(await readFile(path.join(root,'package.json'),'utf8'));
 const dist=path.join(root,'dist'); await mkdir(dist,{recursive:true});
-const release=await readFile(path.join(root,'lib/release.mjs'),'utf8');
-const cli=(await readFile(path.join(root,'lib/cli.mjs'),'utf8')).replace(/^import .* from '\.\/release.mjs';\n/m,'');
+const release=(await readFile(path.join(root,'lib/release.mjs'),'utf8')).replace(/\r\n/g,'\n');
+const cli=(await readFile(path.join(root,'lib/cli.mjs'),'utf8')).replace(/\r\n/g,'\n').replace(/^import .* from '\.\/release\.mjs';\n/m,'');
 const single=`#!/usr/bin/env node\n// ATLANTIC_SINGLE_FILE_RELEASE ${pkg.version}\n${release}\n${cli}\nrun(process.argv.slice(2)).catch(error=>{console.error(error.message);process.exitCode=1;});\n`;
 await writeFile(path.join(dist,'atlantic.mjs'),single,{mode:0o755});
 
