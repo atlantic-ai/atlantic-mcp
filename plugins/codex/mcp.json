@@ -4,7 +4,17 @@
     "atlantic": {
       "type": "streamable-http",
       "url": "https://api.getatlantic.ai/mcp",
-      "extensions": { "com.openai": { "auth": { "type": "oauth", "client": { "mode": "dcr" } } } }
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://api.getatlantic.ai/mcp/oauth/auth",
+            "tokenUrl": "https://api.getatlantic.ai/mcp/oauth/token",
+            "registrationUrl": "https://api.getatlantic.ai/mcp/oauth/reg",
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
     }
   }
 }

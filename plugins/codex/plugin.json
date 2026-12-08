@@ -1,11 +1,78 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "atlantic",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Use Atlantic Software Factory with secure OAuth, durable cloud runs, previews, QA, ready PRs, and explicit sensitive approvals.",
-  "author": { "name": "Atlantic", "url": "https://getatlantic.ai" },
+  "author": { "name": "Atlantic AI Inc.", "url": "https://getatlantic.ai" },
   "homepage": "https://getatlantic.ai",
   "repository": "https://github.com/atlantic-ai/atlantic-mcp",
   "license": "MIT",
-  "keywords": ["atlantic", "software-factory", "github", "mcp", "qa", "pull-requests"]
+  "keywords": ["atlantic", "software-factory", "github", "mcp", "qa", "pull-requests"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Atlantic Software Factory",
+        "shortDescription": "Cloud software factory",
+        "longDescription": "Connect Codex or ChatGPT to your Atlantic Software Factory workspace over authenticated remote MCP (OAuth 2.1 + PKCE). Inspect organizations and repositories, trigger durable cloud engineering jobs that continue after your local client closes, review live previews and QA evidence, and manage ready pull requests. Sensitive actions require explicit browser approval in Atlantic, and secrets or payment inputs use Atlantic's secure browser input flow.",
+        "developerName": "Atlantic AI Inc.",
+        "category": "Developer Tools",
+        "websiteURL": "https://getatlantic.ai",
+        "supportURL": "https://getatlantic.ai/security",
+        "privacyPolicyURL": "https://getatlantic.ai/privacy",
+        "termsOfServiceURL": "https://getatlantic.ai/terms",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Inspect signed-in Atlantic account context and authorized organizations.",
+              "prompt": "Check my Atlantic Software Factory account context and list my authorized organizations.",
+              "tools_triggered": "atlantic_get_context, atlantic_list_organizations",
+              "expected_behavior": "Returns the authenticated account context and the list of organizations granted to this OAuth session."
+            },
+            {
+              "description": "List connected GitHub repositories in the selected Atlantic organization.",
+              "prompt": "List the connected GitHub repositories in my selected Atlantic organization.",
+              "tools_triggered": "atlantic_list_repositories",
+              "expected_behavior": "Returns the GitHub repositories connected to the selected Atlantic organization."
+            },
+            {
+              "description": "List recent durable cloud runs in the selected Atlantic organization.",
+              "prompt": "Show my recent Atlantic Software Factory cloud runs and their current statuses.",
+              "tools_triggered": "atlantic_list_runs",
+              "expected_behavior": "Returns recent cloud runs with IDs, repositories, and current lifecycle statuses."
+            },
+            {
+              "description": "Inspect preview URL, QA evidence, and pull request status for a run.",
+              "prompt": "Show the preview status, QA evidence, and pull request URL for my latest Atlantic run.",
+              "tools_triggered": "atlantic_get_run",
+              "expected_behavior": "Returns live preview status, QA verification results, and ready pull request details for the run."
+            },
+            {
+              "description": "Inspect Atlantic workspace overview and billing/credit balance.",
+              "prompt": "Check my Atlantic organization overview and available plan credits.",
+              "tools_triggered": "atlantic_get_organization_overview",
+              "expected_behavior": "Returns the authorized organization summary and current plan credit state."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General creative writing prompt unrelated to Atlantic.",
+              "prompt": "Write a short haiku about autumn rain."
+            },
+            {
+              "description": "Simple unit conversion unrelated to Atlantic.",
+              "prompt": "Convert 42 kilometers into miles."
+            },
+            {
+              "description": "General world trivia unrelated to Atlantic.",
+              "prompt": "What is the capital city of France?"
+            }
+          ]
+        }
+      }
+    }
+  }
 }
