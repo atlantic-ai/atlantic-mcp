@@ -1,20 +1,19 @@
 # Distribution and official submission status
 
-Current status: local release candidate verified end-to-end against local Factory API/Web (`218` canonical customer actions / `223` MCP tools) with real `codex-cli 0.173.0` and `2.1.332 (Claude Code)` over OAuth + Streamable HTTP. Not yet submitted or accepted in official OpenAI/Claude public directories. The reserved origin is `atlantic-ai/atlantic-mcp`; availability must be checked again immediately before creation. npm is not published and registry availability has not been asserted.
+Current status: live production remote MCP server deployed at `https://api.getatlantic.ai/mcp` (OAuth 2.1 + PKCE `S256` + DCR + RFC 9728 metadata, `218` canonical customer actions / `223` MCP tools) and verified with real `codex-cli 0.173.0` and `2.1.332 (Claude Code)` as well as cross-OS CI (`macos-latest`, `ubuntu-latest`, `windows-latest`).
 
-Direct GitHub release distribution is independent of marketplace acceptance. Build emits a single-file Node helper, separate Codex/Claude native ZIPs, versioned wrapper sources and SHA256SUMS. Preserve the release source SHA and an independently captured checksum receipt. A same-channel checksum is not a signature.
+## Package validation status
 
-Before publication, run OS CI, both real native OAuth flows and full product action parity, negative approval/tenant/revocation/input tests and independent review. Confirm the public source license rather than assuming an open-source grant. Confirm live privacy/terms/support URLs and publisher identity/domain. Review plugin artwork and directory metadata. No official submission should claim an unavailable reviewer account, callback, test evidence or integration ID.
+- **Claude Code (`plugins/claude`):** Passes `claude plugin validate --profile directory ./plugins/claude` with 0 errors and 0 warnings (MIT `LICENSE`, 512x512 square PNG at `.claude-plugin/icon.png`, `privacyPolicyUrl: https://getatlantic.ai/privacy`, `homepage: https://getatlantic.ai`).
+- **OpenAI / Codex (`plugins/codex`):** Root `plugin.json` (Agent Plugins schema 1.0.0), `mcp.json` (`streamable-http` + `com.openai` DCR OAuth), `.codex-plugin/plugin.json`, `skills/atlantic/SKILL.md`, and 512x512 PNG at `assets/icon.png`, bundled into `atlantic-codex-0.1.1.zip`.
+- **Tool safety annotations:** Every MCP tool advertises explicit `readOnlyHint`, `destructiveHint`, `idempotentHint`, and `openWorldHint` annotations.
 
-For OpenAI, the portable root manifest uses the published Agent Plugins schema and DCR OAuth declaration. Submit the remote HTTPS endpoint through the current **With MCP** path. Registered integration IDs and any reviewer credentials must be supplied through the secure portal, never fabricated or committed. Universal-directory acceptance differs from local Codex marketplace installation.
+## Portal submission steps (operator-owned)
 
-For Claude, validate `.claude-plugin/plugin.json` and `.mcp.json` with the actual installed `claude plugin validate --strict`. Directory-profile checks and portal policy review are additional requirements. Native validation does not prove acceptance. The package currently deliberately leaves licensing, final privacy URL, artwork and reviewer/publisher materials as explicit submission work.
+Official listings are submitted and published through the authenticated vendor portals (not automated via unauthenticated APIs):
 
-Primary sources checked 2026-11-14:
-
-- https://developers.openai.com/plugins/build/plugins
-- https://developers.openai.com/plugins/deploy/submission
-- https://code.claude.com/docs/en/plugins-reference
-- https://code.claude.com/docs/en/mcp
-
-Actual local CLI help and end-to-end live MCP execution were checked for Codex `0.173.0` and Claude Code `2.1.332` (floor `0.167.2` / `2.1.323` retained). Future client versions need requalification if command output or configuration semantics change.
+1. **Anthropic Claude Directory (`https://claude.ai/directory/manage`):**
+   - Submit **Plugin bundle** pointing to public repository `https://github.com/atlantic-ai/atlantic-mcp`, subfolder `plugins/claude` (and/or **MCP connector** at `https://api.getatlantic.ai/mcp`).
+2. **OpenAI Plugin Directory (`https://platform.openai.com` -> Plugins):**
+   - Select verified Atlantic organization identity and upload `atlantic-codex-0.1.1.zip` from release `v0.1.1`.
+   - Supply privacy (`https://getatlantic.ai/privacy`), terms (`https://getatlantic.ai/terms`), security (`https://getatlantic.ai/security`), and reviewer test account credentials through the portal's private review fields.

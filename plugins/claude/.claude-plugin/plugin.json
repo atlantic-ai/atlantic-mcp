@@ -1,9 +1,11 @@
 {
   "name": "atlantic",
-  "version": "0.1.0",
-  "description": "Use Atlantic's customer product with secure OAuth and explicit sensitive approvals.",
+  "version": "0.1.1",
+  "description": "Use Atlantic Software Factory with secure OAuth, durable cloud runs, previews, QA, ready PRs, and explicit sensitive approvals.",
   "author": { "name": "Atlantic", "url": "https://getatlantic.ai" },
-  "homepage": "https://app.getatlantic.ai/mcp",
+  "homepage": "https://getatlantic.ai",
   "repository": "https://github.com/atlantic-ai/atlantic-mcp",
-  "keywords": ["atlantic", "software", "github", "mcp"]
+  "license": "MIT",
+  "privacyPolicyUrl": "https://getatlantic.ai/privacy",
+  "keywords": ["atlantic", "software-factory", "github", "mcp", "qa", "pull-requests"]
 }

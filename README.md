@@ -2,7 +2,7 @@
 
 Use Atlantic from Codex and Claude Code, with the same Atlantic account, plan and credits. Atlantic signs you in through the browser; native clients retain their own OAuth credentials. Cloud jobs continue after your client closes. Sensitive actions require explicit approval in Atlantic's secure confirmation flow.
 
-This repository is a local release candidate. Publication, production product parity, official listing acceptance and Windows/Linux execution are separate qualification gates. Commands that refer to GitHub releases become usable only after a verified release is published. The npm package is not published; no npm registry login or `npx` package availability is assumed.
+This repository contains the Atlantic MCP installer helper and native Codex/Claude Code plugin packages connecting to Atlantic's live authenticated remote MCP server (`https://api.getatlantic.ai/mcp`). Versioned GitHub releases publish the single-file helper, native plugin ZIPs, reviewed wrappers, and `SHA256SUMS`. Official OpenAI and Anthropic public directory listings are submitted separately through their developer portals.
 
 ## Direct connection
 

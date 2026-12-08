@@ -8,4 +8,4 @@ Release downloads require an explicit version and independently captured SHA256.
 
 Uninstall removes a matching native registration and clears its local OAuth state using the native client. Server-side grant revocation is a distinct action available in secure MCP settings. A closed local client does not stop cloud work; cancel the durable job through Atlantic when that is the intended effect.
 
-Report a suspected vulnerability privately to the Atlantic support channel associated with your account. Never include credentials, customer data or full private logs in a public issue. A dedicated public disclosure contact and response policy must be confirmed before official directory submission.
+Report a suspected vulnerability privately via https://getatlantic.ai/security or `security@getatlantic.ai`. Never include credentials, customer data, or full private logs in a public GitHub issue.

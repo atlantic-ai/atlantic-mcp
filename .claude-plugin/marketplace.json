@@ -1,5 +1,12 @@
 {
   "name": "atlantic",
+  "description": "Official Atlantic Software Factory plugin and remote MCP server integration for Claude Code.",
   "owner": { "name": "Atlantic", "url": "https://getatlantic.ai" },
-  "plugins": [{ "name": "atlantic", "source": "./plugins/claude", "description": "Use Atlantic from Claude Code with secure OAuth." }]
+  "plugins": [
+    {
+      "name": "atlantic",
+      "source": "./plugins/claude",
+      "description": "Use Atlantic Software Factory from Claude Code with secure OAuth, durable cloud runs, previews, QA, and ready pull requests."
+    }
+  ]
 }
