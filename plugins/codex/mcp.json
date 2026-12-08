@@ -11,7 +11,9 @@
             "authorizationUrl": "https://api.getatlantic.ai/mcp/oauth/auth",
             "tokenUrl": "https://api.getatlantic.ai/mcp/oauth/token",
             "registrationUrl": "https://api.getatlantic.ai/mcp/oauth/reg",
-            "client": { "mode": "dcr" }
+            "client": { "mode": "dcr" },
+            "baseScopes": ["read", "offline_access"],
+            "defaultScopes": ["read", "operate", "manage", "offline_access"]
           }
         }
       }
