@@ -1,6 +1,6 @@
 # Distribution and official submission status
 
-Current status: local candidate, not published, not submitted, not accepted. Public repository creation and release publication wait for the coordinator's complete product parity gate. The reserved origin is `atlantic-ai/atlantic-mcp`; availability must be checked again immediately before creation. npm is not published and registry availability has not been asserted.
+Current status: local release candidate verified end-to-end against local Factory API/Web (`218` canonical customer actions / `223` MCP tools) with real `codex-cli 0.173.0` and `2.1.332 (Claude Code)` over OAuth + Streamable HTTP. Not yet submitted or accepted in official OpenAI/Claude public directories. The reserved origin is `atlantic-ai/atlantic-mcp`; availability must be checked again immediately before creation. npm is not published and registry availability has not been asserted.
 
 Direct GitHub release distribution is independent of marketplace acceptance. Build emits a single-file Node helper, separate Codex/Claude native ZIPs, versioned wrapper sources and SHA256SUMS. Preserve the release source SHA and an independently captured checksum receipt. A same-channel checksum is not a signature.
 
@@ -17,4 +17,4 @@ Primary sources checked 2026-11-14:
 - https://code.claude.com/docs/en/plugins-reference
 - https://code.claude.com/docs/en/mcp
 
-Actual local CLI help was checked for Codex 0.167.2 and Claude Code 2.1.323. The version floor is conservative. Future client versions need requalification if command output or configuration semantics change.
+Actual local CLI help and end-to-end live MCP execution were checked for Codex `0.173.0` and Claude Code `2.1.332` (floor `0.167.2` / `2.1.323` retained). Future client versions need requalification if command output or configuration semantics change.
