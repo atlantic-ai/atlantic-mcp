@@ -1,7 +1,8 @@
 {
   "name": "atlantic",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Use Atlantic Software Factory with secure OAuth, durable cloud runs, previews, QA, ready PRs, and explicit sensitive approvals.",
+  "icon": "./.claude-plugin/icon.png",
   "author": { "name": "Atlantic", "url": "https://getatlantic.ai" },
   "homepage": "https://getatlantic.ai",
   "repository": "https://github.com/atlantic-ai/atlantic-mcp",
