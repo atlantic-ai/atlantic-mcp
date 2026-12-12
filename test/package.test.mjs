@@ -6,6 +6,7 @@ test('native packages have matching identity, skill and supported remote transpo
   const json=async file=>JSON.parse(await readFile(new URL('../'+file,import.meta.url),'utf8'));
   const codex=await json('plugins/codex/plugin.json'),claude=await json('plugins/claude/.claude-plugin/plugin.json');
   assert.equal(codex.name,claude.name);assert.equal(codex.version,claude.version);
+  assert.equal(claude.icon,'./.claude-plugin/icon.png');
   const mcp=await json('plugins/codex/mcp.json');
   assert.equal(mcp.mcpServers.atlantic.type,'streamable-http');
   const auth=mcp.mcpServers.atlantic.extensions['com.openai'].auth;
