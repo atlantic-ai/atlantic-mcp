@@ -1,23 +1,18 @@
-# Atlantic for Claude Code
+# Atlantic Software Factory
 
-Use Atlantic Software Factory through authenticated remote MCP tools (`https://api.getatlantic.ai/mcp`). Start with `atlantic_get_context`, explicitly select your organization, and use the advertised tools to start and follow durable cloud work — including previews, QA verification, and ready pull requests. Sensitive actions require Atlantic's secure browser approval; never auto-merge. Sign in through native OAuth, preserve native host approvals, and use secure browser inputs for secrets, files, and payment consent.
+Connect Claude to your Atlantic Software Factory workspace over authenticated remote MCP using OAuth 2.1 and PKCE.
 
-## Install
+## What this plugin does
 
-```text
-/plugin install atlantic --marketplace atlantic-ai/atlantic-mcp
-```
+- Inspect your authorized Atlantic organizations and connected GitHub repositories.
+- Start and follow durable cloud engineering runs that continue even after your local client closes.
+- Review live previews, browser QA verification results, and ready pull requests with configured reviewers.
+- Check workspace summaries, Deep Wiki documentation, and plan credits.
 
-Or connect directly via Claude Code CLI:
+## Getting started
 
-```sh
-claude mcp add --transport http --scope user atlantic https://api.getatlantic.ai/mcp
-claude mcp login atlantic
-```
+After installing the plugin, sign in with your Atlantic account when prompted. Start a conversation by asking Claude to check your Atlantic account context and select the organization you want to work in.
 
-## Links
+## Security and approvals
 
-- Website: https://getatlantic.ai
-- [Privacy Policy](https://getatlantic.ai/privacy)
-- [Terms of Service](https://getatlantic.ai/terms)
-- [Security](https://getatlantic.ai/security)
+Atlantic signs you in through native OAuth and stores no secrets in your workspace. Sensitive actions require explicit approval in Atlantic, and pull requests are never merged automatically without your repository settings.
