@@ -6,7 +6,7 @@ Atlantic ([getatlantic.ai](https://getatlantic.ai)) is an autonomous software fa
 
 A run moves through seven stages: investigation, thesis, patch, preview, browser QA, review, and the pull request, which opens last. Atlantic reads Linear, Jira, GitHub Issues, and HubSpot — read-only on tickets — and writes only to GitHub pull requests. The remote MCP endpoint is `https://api.getatlantic.ai/mcp`.
 
-[How it works](https://getatlantic.ai/platform) · [Security](https://getatlantic.ai/security) · [llms.txt](https://getatlantic.ai/llms.txt)
+[How it works](https://getatlantic.ai/platform) · [Security](https://getatlantic.ai/security) · [llms.txt](https://getatlantic.ai/llms.txt) · [Atlantic on Glama](https://glama.ai/mcp/connectors/ai.getatlantic.api/atlantic)
 
 Use Atlantic from Codex and Claude Code, with the same Atlantic account, plan and credits. Atlantic signs you in through the browser; native clients retain their own OAuth credentials. Cloud jobs continue after your client closes. Sensitive actions require explicit approval in Atlantic's secure confirmation flow.
 
