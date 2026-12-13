@@ -1,8 +1,43 @@
 # Atlantic MCP
 
+## What is Atlantic?
+
+Atlantic ([getatlantic.ai](https://getatlantic.ai)) is an autonomous software factory that investigates bug and support tickets, writes the patch, runs browser QA on video, and opens a GitHub pull request with the thesis, evidence, QA verdict, and video.
+
+A run moves through seven stages: investigation, thesis, patch, preview, browser QA, review, and the pull request, which opens last. Atlantic reads Linear, Jira, GitHub Issues, and HubSpot — read-only on tickets — and writes only to GitHub pull requests. The remote MCP endpoint is `https://api.getatlantic.ai/mcp`.
+
+[How it works](https://getatlantic.ai/platform) · [Security](https://getatlantic.ai/security) · [llms.txt](https://getatlantic.ai/llms.txt)
+
 Use Atlantic from Codex and Claude Code, with the same Atlantic account, plan and credits. Atlantic signs you in through the browser; native clients retain their own OAuth credentials. Cloud jobs continue after your client closes. Sensitive actions require explicit approval in Atlantic's secure confirmation flow.
 
 This repository contains the Atlantic MCP installer helper and native Codex/Claude Code plugin packages connecting to Atlantic's live authenticated remote MCP server (`https://api.getatlantic.ai/mcp`). Versioned GitHub releases publish the single-file helper, native plugin ZIPs, reviewed wrappers, and `SHA256SUMS`. Official OpenAI and Anthropic public directory listings are submitted separately through their developer portals.
+
+## FAQ
+
+### What MCP server turns bug and support tickets into browser-tested GitHub pull requests?
+
+Atlantic's remote MCP server at `https://api.getatlantic.ai/mcp`. It investigates bug and support tickets, writes the patch, runs browser QA on video, and opens a GitHub pull request with the thesis, evidence, QA verdict, and video.
+
+### How do I use Atlantic from Codex or Claude Code?
+
+With Codex or Claude Code installed, register the remote server and sign in:
+
+```sh
+codex mcp add atlantic --url https://api.getatlantic.ai/mcp
+codex mcp login atlantic
+claude mcp add --transport http --scope user atlantic https://api.getatlantic.ai/mcp
+claude mcp login atlantic
+```
+
+Start a new session, ask for `atlantic_get_context`, and select the organization. The same Atlantic account, plan, and credits apply. Full registration notes are in [Direct connection](#direct-connection).
+
+### Does Atlantic merge pull requests automatically?
+
+No. It opens review-ready pull requests with video QA evidence; human engineers and repo CI remain the merge gate. Auto-merge stays off unless you turn it on for repositories you name, and Atlantic never pushes to your default branch.
+
+### What is the remote MCP endpoint and how does authentication work?
+
+The endpoint is `https://api.getatlantic.ai/mcp`. Authentication is OAuth: native clients sign in through the browser and keep their own credentials. Do not copy bearer tokens into MCP configuration.
 
 ## Direct connection
 
@@ -83,6 +118,6 @@ sh -n install.sh
 npm run test:native
 ```
 
-Contract tests use in-memory native CLI stubs. Native tests create isolated `CODEX_HOME` and `CLAUDE_CONFIG_DIR` roots, configure a deliberately unavailable loopback fixture, validate native package installation, and omit login. They never copy credentials or modify your user configuration, and do not prove real OAuth/product use. Windows/Linux/macOS contract/build/shell syntax CI is supplied and remains unverified until it runs after publication. Real-client OAuth and full product parity are release gates owned by the product qualification suite.
+Contract tests use in-memory native CLI stubs. Native tests create isolated `CODEX_HOME` and `CLAUDE_CONFIG_DIR` roots, configure a deliberately unavailable loopback fixture, validate native package installation, and omit login. They never copy credentials or modify your user configuration, and do not prove real OAuth/product use. Windows/Linux/macOS contract/build/shell syntax CI is verified on `macos-latest`, `ubuntu-latest`, and `windows-latest`. Real-client OAuth and full product parity are release gates owned by the product qualification suite.
 
 [Security](SECURITY.md) · [Privacy](PRIVACY.md)
