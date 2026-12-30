@@ -92,7 +92,7 @@ To update a single-file release helper, invoke that installed helper:
 node /printed/path/atlantic.mjs update --host codex --version 0.1.0 --sha256 TRUSTED_HELPER_SHA256
 ```
 
-Update checks the selected native registrations, verifies the downloaded digest and replaces only the release helper. Source checkouts are not self-updated. Uninstall uses native logout/remove for the matching registration, preserving unrelated entries. Revoke the grant in Atlantic's secure MCP settings to invalidate server-side access as well. The downloaded helper file remains available; remove it separately if no longer needed.
+Update checks the selected native registrations, verifies the downloaded digest and replaces only the release helper. Source checkouts are not self-updated. Uninstall uses native logout/remove for the matching registration, preserving unrelated entries. If native logout fails, that registration is kept so credentials can still be cleared, other selected clients are still processed, and the helper exits with an error. On machines without a system keyring, set `mcp_oauth_credentials_store = "file"` in the Codex `config.toml` and retry. Revoke the grant in Atlantic's secure MCP settings to invalidate server-side access as well. The downloaded helper file remains available; remove it separately if no longer needed.
 
 ## Native plugins
 
